@@ -11,7 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::dropIfExists('panti_messages');
+        Schema::dropIfExists('panti_news');
     }
 
     /**
@@ -19,6 +20,24 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        if (!Schema::hasTable('panti_news')) {
+            Schema::create('panti_news', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('panti_id')->constrained('panti')->restrictOnDelete();
+                $table->string('title');
+                $table->text('content');
+                $table->timestamps('published_at');
+            });
+        }   
+
+        if (!Schema::hasTable('panti_messages')) {
+            Schema::create('panti_messages', function (Blueprint $table) {
+                $table->id();
+                $table->foreignId('panti_id')->constrained('panti')->restrictOnDelete();
+                $table->string('title');
+                $table->string('messsage');
+                $table->timestamps();
+            });
+        }
     }
 };
